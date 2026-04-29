@@ -140,6 +140,7 @@ def run_recognition_loop(recognizer: vision.GestureRecognizer, esp: ESP32Command
     while cap.isOpened():
         ret, frame = cap.read()
         if not ret: break
+        
 
         rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
         mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb_frame)
