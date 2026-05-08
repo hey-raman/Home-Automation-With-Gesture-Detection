@@ -39,12 +39,13 @@ void updateLCD() {
   } else {
     lcd.print("LED:OFF       ");
   }
+  if (buzzerState) lcd.print(" BZ:ON");
 
   // LINE 2: FAN, AC, Buzzer
   lcd.setCursor(0, 1);
   lcd.print("FAN:"); lcd.print(fanState ? "ON " : "OFF");
   lcd.print(" AC:"); lcd.print(acState ? "ON" : "OFF");
-  if (buzzerState) lcd.print(" BZ:ON");
+  
 }
 
 // -----------------------------
@@ -62,7 +63,7 @@ void setup() {
   ledcAttach(LED_PIN, PWM_FREQ, PWM_RES);
   ledcWrite(LED_PIN, 0);
 
-  digitalWrite(FAN_PIN, LOW);
+  digitalWrite(FAN_PIN, HIGH);
   digitalWrite(AC_PIN, LOW);
   digitalWrite(BUZZER_PIN, LOW);
 
@@ -76,7 +77,7 @@ void setup() {
   delay(1500);
   
   updateLCD();
-  Serial.println("✅ ESP32 + 16x2 I2C LCD Ready");
+  Serial.println(" ESP32 + 16x2 I2C LCD Ready");
 }
 
 // -----------------------------
@@ -110,7 +111,7 @@ void executeCommand(String cmd) {
   else if (cmd == "FAN_ON") { digitalWrite(FAN_PIN, HIGH); fanState = true; }
   else if (cmd == "FAN_OFF") { digitalWrite(FAN_PIN, LOW); fanState = false; }
   else if (cmd == "AC_ON") { digitalWrite(AC_PIN, HIGH); acState = true; }
-  else if (cmd == "AC_OFF") { digitalWrite(AC_PIN, LOW); acState = false; }
+  else if (cmd == "AC_OFF") { digitalWrite(AC_PIN, LOW); acState = +false; }
   else if (cmd == "BUZZER_ON") { digitalWrite(BUZZER_PIN, HIGH); buzzerState = true; }
   else if (cmd == "BUZZER_OFF") { digitalWrite(BUZZER_PIN, LOW); buzzerState = false; }
   else if (cmd == "ALL_OFF") {
