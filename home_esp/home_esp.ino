@@ -63,7 +63,7 @@ void setup() {
   ledcAttach(LED_PIN, PWM_FREQ, PWM_RES);
   ledcWrite(LED_PIN, 0);
 
-  digitalWrite(FAN_PIN, HIGH);
+  digitalWrite(FAN_PIN, LOW);
   digitalWrite(AC_PIN, LOW);
   digitalWrite(BUZZER_PIN, LOW);
 
@@ -108,10 +108,10 @@ void executeCommand(String cmd) {
   else if (cmd == "LED_OFF") { brightness = 0; ledcWrite(LED_PIN, brightness); ledState = false; }
   else if (cmd == "BRIGHTNESS_UP") { brightness = min(255, brightness + BRIGHT_STEP); ledcWrite(LED_PIN, brightness); if(brightness>0) ledState=true; }
   else if (cmd == "BRIGHTNESS_DOWN") { brightness = max(0, brightness - BRIGHT_STEP); ledcWrite(LED_PIN, brightness); if(brightness==0) ledState=false; }
-  else if (cmd == "FAN_ON") { digitalWrite(FAN_PIN, HIGH); fanState = true; }
-  else if (cmd == "FAN_OFF") { digitalWrite(FAN_PIN, LOW); fanState = false; }
+  else if (cmd == "FAN_ON") { digitalWrite(FAN_PIN, LOW); fanState = true; }
+  else if (cmd == "FAN_OFF") { digitalWrite(FAN_PIN, HIGH); fanState = false; }
   else if (cmd == "AC_ON") { digitalWrite(AC_PIN, HIGH); acState = true; }
-  else if (cmd == "AC_OFF") { digitalWrite(AC_PIN, LOW); acState = +false; }
+  else if (cmd == "AC_OFF") { digitalWrite(AC_PIN, LOW); acState = false; }
   else if (cmd == "BUZZER_ON") { digitalWrite(BUZZER_PIN, HIGH); buzzerState = true; }
   else if (cmd == "BUZZER_OFF") { digitalWrite(BUZZER_PIN, LOW); buzzerState = false; }
   else if (cmd == "ALL_OFF") {
